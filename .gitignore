@@ -5,3 +5,6 @@ dist
 .vercel
 # variáveis de ambiente locais (ex.: endereço da API)
 .env.local
+# configurações das ferramentas do Claude (não fazem parte do site)
+.claude/
+.impeccable/
