@@ -1,0 +1,63 @@
+/* Home M · Raio-X — um feixe passa pelo documento inclinado em 3D e para no item que responde.
+   Tema: de noite a folha é uma tela escura e o feixe é ciano; de dia a folha é papel e o feixe é azul. */
+.home-m {
+  --fundo: #e1f3f5; --tinta: #0d153a; --suave: #4f5a80; --borda: #b9d3da;
+  --folha: #ffffff; --folha-borda: #c9dde2; --folha-tinta: #0d153a; --folha-suave: #5a6488; --barra: #dcebef;
+  --feixe: #3d5af1; --achado: #22d1ee; --achado-tinta: #0d153a; --passou: #f1f8fa;
+  --cartao: #0d153a; --cartao-tinta: #e1f3f5; --cartao-suave: #b3c0e4; --selo: #3d5af1; --grade: #cfe4e9;
+  background: var(--fundo); color: var(--tinta); font-family: 'Sora', system-ui, sans-serif; font-size: 16px; overflow: hidden;
+}
+:root[data-theme='dark'] .home-m {
+  --fundo: #0d153a; --tinta: #e1f3f5; --suave: #b3c0e4; --borda: #2c3a78;
+  --folha: #121c4d; --folha-borda: #2c3a78; --folha-tinta: #e1f3f5; --folha-suave: #a3b0d8; --barra: #24316a;
+  --feixe: #22d1ee; --passou: #18245c;
+  --cartao: #3d5af1; --cartao-tinta: #ffffff; --cartao-suave: #f0f3ff; --selo: #22d1ee; --grade: #141f50;
+}
+.home-m .btn-m { display: inline-flex; font: 600 15px 'Sora', sans-serif; padding: 15px 24px; border-radius: 999px; text-decoration: none; background: #3d5af1; color: #fff; }
+
+.home-m .hero { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 30px; align-items: center; padding: 40px 0 70px; position: relative; isolation: isolate; }
+.home-m .hero::before { content: ''; position: absolute; inset: -20px -40vw 0; background-image: linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px); background-size: 56px 56px; z-index: -1; mask-image: radial-gradient(ellipse at 70% 45%, #000 20%, transparent 70%); }
+.home-m h1 { font-weight: 800; font-size: clamp(44px, 5.6vw, 84px); line-height: 0.95; letter-spacing: -0.055em; margin: 0 0 24px; }
+.home-m .sub { font-size: 18px; color: var(--suave); max-width: 28em; margin: 0 0 28px; }
+.home-m .pergunta { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; border-bottom: 2px solid var(--tinta); padding: 10px 0; max-width: 520px; min-height: 52px; margin: 0; }
+.home-m .pergunta .eu { font-size: 12px; font-weight: 800; color: var(--fundo); background: var(--tinta); border-radius: 6px; padding: 3px 8px; }
+.home-m .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.home-m .chips button { font: 600 13px 'Sora', sans-serif; color: var(--tinta); background: transparent; border: 1.5px solid var(--borda); border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+.home-m .chips button[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--fundo); }
+.home-m .abrir-chat { display: inline-block; margin-top: 16px; font-weight: 600; font-size: 14px; color: var(--feixe); }
+
+.home-m .cena { position: relative; height: 600px; perspective: 1400px; }
+.home-m .folha { position: absolute; left: 6%; right: 2%; top: 30px; background: var(--folha); color: var(--folha-tinta); border: 1.5px solid var(--folha-borda); border-radius: 18px; padding: 26px 28px 30px; transform: rotateX(16deg) rotateY(-20deg) rotateZ(3deg); transform-origin: 50% 40%; overflow: hidden; }
+.home-m .folha-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px solid var(--folha-borda); }
+.home-m .folha-cab b { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+.home-m .folha-cab span { font-size: 12px; color: var(--folha-suave); }
+.home-m .linha { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 8px; font-size: 14px; transition: background 0.25s, color 0.25s; }
+.home-m .linha b { font-weight: 800; font-size: 12px; color: var(--folha-suave); }
+.home-m .linha i { display: block; height: 8px; border-radius: 4px; background: var(--barra); width: var(--w, 90%); }
+.home-m .linha.passou { background: var(--passou); }
+.home-m .linha.achou { background: var(--achado); color: var(--achado-tinta); }
+.home-m .linha.achou b { color: var(--achado-tinta); }
+.home-m .feixe { position: absolute; left: 0; right: 0; height: 46px; top: 0; pointer-events: none; opacity: 0; background: linear-gradient(transparent, color-mix(in srgb, var(--feixe) 26%, transparent) 70%, var(--feixe) 92%, transparent); }
+.home-m .feixe.on { opacity: 1; }
+.home-m .sembase { position: absolute; right: 28px; bottom: 40px; font-weight: 800; font-size: 44px; letter-spacing: -0.04em; color: var(--selo); border: 5px solid var(--selo); border-radius: 14px; padding: 4px 16px; transform: rotate(-9deg) scale(1.5); opacity: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s; }
+.home-m .sembase.on { opacity: 1; transform: rotate(-9deg) scale(1); }
+.home-m .cartao-m { position: absolute; left: 0; bottom: 10px; width: min(420px, 86%); background: var(--cartao); color: var(--cartao-tinta); border-radius: 20px; padding: 20px 22px; opacity: 0; transform: translateY(18px); transition: opacity 0.4s, transform 0.4s; }
+.home-m .cartao-m.on { opacity: 1; transform: none; }
+.home-m .cartao-m p { margin: 0; font-weight: 800; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; }
+.home-m .cartao-m small { display: block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--cartao-suave); }
+
+.home-m .passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--tinta); margin-bottom: 70px; }
+.home-m .passos div { padding: 26px 26px 0 0; }
+.home-m .passos div + div { padding-left: 26px; border-left: 1.5px solid var(--borda); }
+.home-m .passos em { font-style: normal; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.05em; color: var(--feixe); }
+.home-m .passos b { display: block; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; margin: 8px 0 6px; }
+.home-m .passos span { color: var(--suave); }
+.home-m .fim { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 0 0 80px; }
+.home-m .fim p { margin: 0; font-weight: 800; font-size: clamp(28px, 4vw, 54px); line-height: 1; letter-spacing: -0.05em; }
+
+@media (max-width: 960px) {
+  .home-m .hero { grid-template-columns: 1fr; }
+  .home-m .cena { height: 560px; }
+  .home-m .passos { grid-template-columns: 1fr; }
+  .home-m .passos div + div { padding-left: 0; border-left: 0; border-top: 1.5px solid var(--borda); }
+}

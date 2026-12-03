@@ -1,0 +1,7 @@
+node_modules
+dist
+*.log
+# pasta que a Vercel cria no seu computador ao usar a linha de comando
+.vercel
+# variáveis de ambiente locais (ex.: endereço da API)
+.env.local
