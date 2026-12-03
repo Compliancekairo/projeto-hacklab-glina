@@ -3,8 +3,8 @@ import { hoje, perguntar, type Resposta } from '../api/assistente.ts';
 import { CartaoResposta } from '../componentes/CartaoResposta.tsx';
 import { ModalHumano } from '../componentes/ModalHumano.tsx';
 
-// Cada item da conversa: a pergunta e, quando chegar, a resposta
-type Troca = { id: number; pergunta: string; resposta?: Resposta };
+// Cada item da conversa: a pergunta e, quando chegar, a resposta (ou o erro, se a API falhar)
+type Troca = { id: number; pergunta: string; resposta?: Resposta; erro?: string };
 
 export const SUGESTOES = [
   'Posso pedir resgate com 20 dias?',
@@ -30,9 +30,15 @@ export function Chat({ perguntaInicial }: { perguntaInicial?: string }) {
     setConversa((c) => [...c, { id, pergunta: p }]);
     setTexto('');
     setEsperando(true);
-    const resposta = await perguntar(p, dataRef);
-    setConversa((c) => c.map((t) => (t.id === id ? { ...t, resposta } : t)));
-    setEsperando(false);
+    try {
+      const resposta = await perguntar(p, dataRef);
+      setConversa((c) => c.map((t) => (t.id === id ? { ...t, resposta } : t)));
+    } catch (e) {
+      const erro = e instanceof Error ? e.message : 'Algo deu errado. Tente de novo.';
+      setConversa((c) => c.map((t) => (t.id === id ? { ...t, erro } : t)));
+    } finally {
+      setEsperando(false);
+    }
   }, [dataRef]);
 
   // envia a pergunta que veio no endereço uma única vez
@@ -87,6 +93,15 @@ export function Chat({ perguntaInicial }: { perguntaInicial?: string }) {
             {t.resposta && (
               <div className="msg-assistente">
                 <CartaoResposta resposta={t.resposta} onFalarComHumano={() => setModalPara(t.pergunta)} />
+              </div>
+            )}
+            {t.erro && (
+              <div className="msg-assistente">
+                <div className="cartao resposta erro" role="alert">
+                  <span className="rotulo">Sem resposta</span>
+                  <p>{t.erro}</p>
+                  <button className="btn btn-sec" type="button" onClick={() => enviar(t.pergunta)}>Tentar de novo</button>
+                </div>
               </div>
             )}
           </div>
