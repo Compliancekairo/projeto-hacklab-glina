@@ -1,5 +1,5 @@
 import './home-d.css';
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { link } from '../../rota.ts';
 import { ROTEIRO, semMovimento } from './roteiro.ts';
 
@@ -17,8 +17,6 @@ export function HomeD() {
   const [auto, setAuto] = useState(true); // troca sozinha até alguém clicar numa pergunta
   const [digitado, setDigitado] = useState('');
   const [respondeu, setRespondeu] = useState(false);
-  const numeros = useRef<HTMLDivElement>(null);
-  const [riscado, setRiscado] = useState(false);
 
   // digita a pergunta, mostra a resposta e avança
   useEffect(() => {
@@ -46,16 +44,6 @@ export function HomeD() {
     digitar();
     return () => timers.forEach(clearTimeout); // limpa os timers ao trocar de pergunta ou sair da página
   }, [atual, auto]);
-
-  useEffect(() => {
-    const el = numeros.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setRiscado(true); obs.disconnect(); }
-    }, { threshold: 0.4 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
 
   const cena = ROTEIRO[atual];
   const ativa = respondeu ? cena.documentoId : null;
@@ -100,40 +88,17 @@ export function HomeD() {
         </section>
       </div>
 
-      <div className="faixa" aria-hidden="true">
-        <div className="faixa-trilho">
-          {[0, 1].map((k) => (
-            // duplicada para a faixa rolar sem emenda
-            <Fragment key={k}>
-              <span>Regulamento v2, item 7.2</span><span>Tabela de taxas, item 2.1</span><span>Política KYC, item 3.1</span><span>FAQ aprovado</span><span>Sem fonte? Chama uma pessoa</span>
-            </Fragment>
-          ))}
-        </div>
+      <div className="wrap">
+        <section className="passos" aria-label="Como funciona">
+          <div><b>Com fonte</b><span>Cada resposta traz o documento, a versão e o item de onde saiu.</span></div>
+          <div><b>Na versão certa</b><span>A regra antiga de 60 dias não entra nas respostas de hoje.</span></div>
+          <div><b>Ou com um atendente</b><span>Se nenhum documento responde, como no Imposto de Renda, uma pessoa assume.</span></div>
+        </section>
+        <section className="fim">
+          <p>Sua dúvida, <span className="contorno">com fonte.</span></p>
+          <a className="btn-d btn-ciano" href="#/chat">Fazer uma pergunta</a>
+        </section>
       </div>
-
-      <section className="versoes">
-        <div className="wrap grade">
-          <div ref={numeros} className={`numeros ${riscado ? 'riscado' : ''}`} aria-label="60 dias riscado, substituído por 30 dias">
-            <span className="velho">60</span><span className="novo">30<sup>dias</sup></span>
-          </div>
-          <h2>Regra velha não entra na resposta.</h2>
-          <div>
-            <p>O regulamento mudou: o resgate, que exigia 60 dias, passou a ser permitido a partir de 30. O assistente sabe qual versão vale na data da sua pergunta e avisa quando a regra mudou.</p>
-            <p>Se a pergunta for sobre algo que os documentos não cobrem, como Imposto de Renda, ele não inventa. Encaminha para um atendente.</p>
-            <a className="cit" href={link('/documentos/reg2', { item: '7.2' })}>§ Regulamento v2, item 7.2</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="final">
-        <div className="wrap">
-          <h2>Sua dúvida, <span className="contorno">com fonte.</span></h2>
-          <div className="acoes">
-            <a className="btn-d btn-ciano" href="#/chat">Fazer uma pergunta</a>
-            <a className="btn-d btn-contorno" href="#/documentos">Ver os documentos</a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
