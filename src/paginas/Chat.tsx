@@ -3,17 +3,15 @@ import { hoje, perguntar, type Resposta } from '../api/assistente.ts';
 import { CartaoResposta } from '../componentes/CartaoResposta.tsx';
 import { ModalHumano } from '../componentes/ModalHumano.tsx';
 
-// Cada item da conversa: a pergunta e, quando chegar, a resposta (ou o erro, se a API falhar)
 type Troca = { id: number; pergunta: string; resposta?: Resposta; erro?: string };
 
-export const SUGESTOES = [
+const SUGESTOES = [
   'Posso pedir resgate com 20 dias?',
   'A taxa é em reais ou dólares?',
   'Que documento falta no meu cadastro?',
   'Quanto vou pagar de Imposto de Renda?',
 ];
 
-// perguntaInicial vem da Home (ex.: clicar numa pergunta de exemplo leva para #/chat?q=...)
 export function Chat({ perguntaInicial }: { perguntaInicial?: string }) {
   const [conversa, setConversa] = useState<Troca[]>([]);
   const [texto, setTexto] = useState('');
@@ -41,7 +39,6 @@ export function Chat({ perguntaInicial }: { perguntaInicial?: string }) {
     }
   }, [dataRef]);
 
-  // envia a pergunta que veio no endereço uma única vez
   const jaEnviou = useRef(false);
   useEffect(() => {
     if (perguntaInicial && !jaEnviou.current) {
@@ -50,8 +47,7 @@ export function Chat({ perguntaInicial }: { perguntaInicial?: string }) {
     }
   }, [perguntaInicial, enviar]);
 
-  // rola até a última mensagem. As chaves {} importam: em navegadores novos scrollIntoView devolve
-  // uma Promise, e um useEffect só pode devolver uma função (ou nada)
+  // chaves de propósito: scrollIntoView pode devolver uma Promise, e o efeito não pode retorná-la
   useEffect(() => {
     fimDaConversa.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [conversa, esperando]);

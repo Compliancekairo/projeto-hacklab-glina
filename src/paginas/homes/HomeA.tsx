@@ -1,7 +1,6 @@
 import './home-a.css';
 import { link } from '../../rota.ts';
 
-// Home A · O trecho riscado (as animações do risco e do marca-texto são só CSS)
 export function HomeA() {
   return (
     <div className="home-a">
@@ -17,7 +16,7 @@ export function HomeA() {
           </div>
           <div className="cena" aria-label="Exemplo: resposta ligada ao item 7.2 do regulamento">
             <div className="folha">
-              <div className="folha-cab"><b>Regulamento do Fundo Horizonte</b><span className="selo-a">v2 · vigente</span></div>
+              <div className="folha-cab"><b>Regulamento do Fundo Horizonte</b><span className="selo-a">v2, vigente</span></div>
               <p className="item"><b>7.1</b><span>O cotista solicita o resgate pelo canal oficial.</span></p>
               <p className="item alvo"><b>7.2</b><span><span className="marca">A solicitação de resgate pode ser feita a partir de <span className="velho">60 dias</span> <span className="novo">30 dias</span> da aplicação.</span></span></p>
               <p className="item"><b>7.3</b><span>O valor é pago em até 5 dias úteis.</span></p>

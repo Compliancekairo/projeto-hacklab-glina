@@ -1,5 +1,4 @@
-// Exemplos fixos da demonstração automática das Homes D e M.
-// São textos de vitrine (como uma propaganda): não passam pela IA. As respostas de verdade ficam no chat.
+// Textos fixos das demonstrações das Homes D e M (não passam pela API).
 
 export type Cena = { pergunta: string; documentoId: string | null; conclusao: string; citacao: string };
 
@@ -26,9 +25,8 @@ export const ROTEIRO: Cena[] = [
     pergunta: 'Quanto vou pagar de IR?',
     documentoId: null,
     conclusao: 'Os documentos não falam disso. Vou chamar um atendente.',
-    citacao: 'Sem fonte · encaminhado a um atendente',
+    citacao: 'Sem fonte: encaminhado a um atendente',
   },
 ];
 
-// Respeita quem pediu ao sistema para reduzir animações
 export const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

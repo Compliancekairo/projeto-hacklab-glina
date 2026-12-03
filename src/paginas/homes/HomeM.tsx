@@ -3,8 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { link } from '../../rota.ts';
 import { ROTEIRO, semMovimento } from './roteiro.ts';
 
-// Linhas da "base oficial" escaneada. As que têm id são as que respondem alguma pergunta;
-// as outras aparecem como barras cinza (texto que o feixe lê e pula).
+// Linhas com id respondem alguma pergunta do roteiro; as outras são só barras.
 const LINHAS: { rot: string; id?: string; texto?: string; w?: string }[] = [
   { rot: 'Reg 7.1', w: '88%' },
   { rot: 'Reg 7.2', id: 'reg2', texto: 'Resgate a partir de 30 dias da aplicação.' },
@@ -21,10 +20,9 @@ const LINHAS: { rot: string; id?: string; texto?: string; w?: string }[] = [
 
 const PASSO_MS = 150; // tempo do feixe em cada linha
 
-// o feixe (46px de altura) fica com a borda de baixo no fim da linha atual
+// alinha a base do feixe (46px) com o fim da linha
 const feixeTop = (el?: HTMLDivElement | null) => (el ? el.offsetTop + el.offsetHeight - 40 : 0);
 
-// Home M · Raio-X
 export function HomeM() {
   const [atual, setAtual] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -33,7 +31,6 @@ export function HomeM() {
   const linhasEl = useRef<(HTMLDivElement | null)[]>([]); // para saber a altura real de cada linha
 
   const cena = ROTEIRO[atual];
-  // até onde o feixe desce: a linha que responde, ou a folha inteira quando nenhuma responde
   const fim = cena.documentoId ? LINHAS.findIndex((l) => l.id === cena.documentoId) : LINHAS.length - 1;
 
   useEffect(() => {
@@ -53,7 +50,6 @@ export function HomeM() {
     return () => timers.forEach(clearTimeout);
   }, [atual, auto, fim]);
 
-  // classe de cada linha: já passou pelo feixe, ou é a que respondeu
   const classe = (k: number) => {
     if (terminou) return cena.documentoId && k === fim ? 'achou' : '';
     return linhaDoFeixe >= 0 && k <= linhaDoFeixe ? 'passou' : '';
@@ -80,7 +76,7 @@ export function HomeM() {
 
           <div className="cena" aria-label="Documento sendo escaneado em busca da resposta">
             <article className="folha">
-              <div className="folha-cab"><b>Base oficial do Fundo Horizonte</b><span>5 documentos · FICTÍCIO</span></div>
+              <div className="folha-cab"><b>Base oficial do Fundo Horizonte</b><span>5 documentos fictícios</span></div>
               {LINHAS.map((l, k) => (
                 <div key={l.rot} ref={(el) => { linhasEl.current[k] = el; }} className={`linha ${classe(k)}`}>
                   <b>{l.rot}</b>

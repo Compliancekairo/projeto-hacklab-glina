@@ -1,5 +1,4 @@
-// Navegação simples pelo "#" do endereço (ex.: #/chat?q=...).
-// Funciona em qualquer hospedagem estática (GitHub Pages) sem biblioteca de rotas.
+// Rotas por hash (#/chat), para funcionar em hospedagem estática.
 import { useEffect, useState } from 'react';
 
 export type Rota = { caminho: string; params: URLSearchParams };
@@ -9,7 +8,6 @@ function ler(): Rota {
   return { caminho: caminho || '/', params: new URLSearchParams(busca) };
 }
 
-// Hook: devolve a rota atual e atualiza a página quando o endereço muda
 export function useRota(): Rota {
   const [rota, setRota] = useState(ler);
   useEffect(() => {
@@ -23,7 +21,7 @@ export function useRota(): Rota {
   return rota;
 }
 
-// Monta um link: link('/chat', { q: 'Oi' }) → '#/chat?q=Oi'
+// link('/chat', { q: 'Oi' }) === '#/chat?q=Oi'
 export function link(caminho: string, params?: Record<string, string>): string {
   return '#' + caminho + (params ? '?' + new URLSearchParams(params).toString() : '');
 }

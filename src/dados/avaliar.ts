@@ -1,4 +1,3 @@
-// Confere se a resposta da IA bate com o esperado no gabarito (usado na página Testes)
 import type { Resposta } from '../api/assistente.ts';
 import type { Esperado } from './gabarito.ts';
 

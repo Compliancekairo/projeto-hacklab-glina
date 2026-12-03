@@ -11,7 +11,6 @@ import { Testes } from './paginas/Testes.tsx';
 import { ComoFunciona } from './paginas/ComoFunciona.tsx';
 import { Seguranca } from './paginas/Seguranca.tsx';
 
-// As três versões da Home; as outras páginas são as mesmas para todas
 const HOMES = { A: HomeA, D: HomeD, M: HomeM };
 
 export default function App() {
@@ -19,13 +18,12 @@ export default function App() {
   const { tema, alternarTema } = useTema();
   const { variante, setVariante } = useVariante();
 
-  // Escolhe a página pelo caminho do endereço
   let pagina;
   if (caminho === '/') {
     const Home = HOMES[variante];
     pagina = <Home />;
   } else if (caminho === '/chat') {
-    // key muda quando chega uma pergunta nova pela Home, e o chat recomeça com ela
+    // key nova reinicia o chat quando chega outra pergunta pela URL
     pagina = <Chat key={params.get('q') ?? ''} perguntaInicial={params.get('q') ?? undefined} />;
   } else if (caminho === '/documentos') {
     pagina = <Documentos />;

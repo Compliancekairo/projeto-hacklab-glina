@@ -1,7 +1,6 @@
-// Conversa com o back-end (a IA). O front só envia a pergunta e mostra a resposta.
-// O endereço da API vem da variável VITE_API_URL (arquivo .env.local ou configuração da Vercel).
+// Chamada à API do assistente. O endereço vem de VITE_API_URL (.env.local ou Vercel).
 
-// Formato da resposta combinado com o back-end
+// Formato que a API devolve
 export type Fonte = {
   documentoId: string; // ex.: 'reg2' (usado no link para a página do documento)
   documento: string; // ex.: 'Regulamento'
@@ -19,8 +18,7 @@ export type Resposta = {
 
 const API_URL = import.meta.env.VITE_API_URL as string | undefined;
 
-// Envia a pergunta para POST {VITE_API_URL}/perguntar e devolve a resposta.
-// Lança um erro (que o chat mostra para a pessoa) se a API não estiver configurada ou falhar.
+// POST {VITE_API_URL}/perguntar. Em caso de falha, lança um erro com a mensagem que vai para a tela.
 export async function perguntar(pergunta: string, dataReferencia: string): Promise<Resposta> {
   if (!API_URL) {
     throw new Error('O assistente ainda não está ligado. Configure VITE_API_URL com o endereço da API.');
@@ -40,5 +38,5 @@ export async function perguntar(pergunta: string, dataReferencia: string): Promi
   return (await r.json()) as Resposta;
 }
 
-// Data de hoje no formato AAAA-MM-DD (no fuso do navegador)
+// AAAA-MM-DD no fuso local
 export const hoje = () => new Date().toLocaleDateString('sv-SE');

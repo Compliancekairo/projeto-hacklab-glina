@@ -1,5 +1,4 @@
-// Gabarito: cada pergunta de teste com a data de referência e o que o assistente DEVE fazer.
-// A página Testes roda o assistente em todas elas e compara com o esperado.
+// Perguntas de teste e o comportamento esperado de cada uma.
 
 export type Esperado =
   | { tipo: 'responder'; documentoId: string; item: string }

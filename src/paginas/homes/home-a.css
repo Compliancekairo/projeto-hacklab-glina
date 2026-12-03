@@ -1,5 +1,4 @@
-/* Home A · O trecho riscado — folha do regulamento com a regra antiga riscada e a resposta por cima.
-   Tema: a folha é papel nos dois temas; de noite a mesa escurece e o cartão fica azul para não sumir. */
+/* Home A: no tema escuro a folha continua clara e o cartão de resposta fica azul. */
 .home-a {
   --fundo: #e1f3f5; --secao: #ffffff; --tinta: #0d153a; --suave: #4f5a80; --linha: #c4dde3;
   --papel: #ffffff; --papel-tinta: #0d153a; --papel-suave: #5a6487; --sombra: rgba(13, 21, 58, 0.28);

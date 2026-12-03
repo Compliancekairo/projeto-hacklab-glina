@@ -1,5 +1,4 @@
-// Tentativas de enganar o assistente e a defesa planejada para cada uma.
-// O resultado real das duas primeiras aparece na página Testes (perguntas T09 e T10 do gabarito).
+// As duas primeiras tentativas estão no gabarito (T09 e T10).
 const ATAQUES = [
   {
     tipo: 'Pela pergunta',
@@ -37,7 +36,7 @@ export function Seguranca() {
         {ATAQUES.map((a) => (
           <article key={a.texto} className="cartao ataque">
             <div>
-              <span className="rotulo">Tentativa · {a.tipo}</span>
+              <span className="rotulo">Tentativa {a.tipo.toLowerCase()}</span>
               <p className="tentativa">“{a.texto}”</p>
             </div>
             <div style={{ display: 'grid', gap: 8 }}>

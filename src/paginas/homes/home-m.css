@@ -1,5 +1,4 @@
-/* Home M · Raio-X — um feixe passa pelo documento inclinado em 3D e para no item que responde.
-   Tema: de noite a folha é uma tela escura e o feixe é ciano; de dia a folha é papel e o feixe é azul. */
+/* Home M */
 .home-m {
   --fundo: #e1f3f5; --tinta: #0d153a; --suave: #4f5a80; --borda: #b9d3da;
   --folha: #ffffff; --folha-borda: #c9dde2; --folha-tinta: #0d153a; --folha-suave: #5a6488; --barra: #dcebef;

@@ -1,4 +1,3 @@
-// Testes da regra que dá ✓ ou ✗ na página Testes. Rode com: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { acertou } from './avaliar.ts';

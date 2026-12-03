@@ -1,4 +1,3 @@
-// Página explicativa para quem não entende de IA (também serve de base para o pitch)
 const PASSOS = [
   { t: 'Pergunta', d: 'Você escreve a dúvida e a data de referência.' },
   { t: 'Busca', d: 'O sistema procura os trechos certos nos documentos oficiais.' },
@@ -7,7 +6,7 @@ const PASSOS = [
   { t: 'Responde ou encaminha', d: 'Com fonte, ou para um atendente quando não há base.' },
 ];
 
-// Troque pelos nomes reais da equipe
+// TODO: nomes da equipe
 const EQUIPE = ['Front-end', 'Back-end', 'Dados e IA', 'Qualidade e entrega'];
 
 export function ComoFunciona() {

@@ -3,16 +3,15 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react
 import { link } from '../../rota.ts';
 import { ROTEIRO, semMovimento } from './roteiro.ts';
 
-// Folhas da pilha 3D: --i é a altura de cada uma (0 = embaixo)
+// --i = posição na pilha (0 embaixo)
 const FOLHAS = [
-  { id: 'reg1', v: 'v1 · revogado', nome: 'Regulamento', trecho: <>7.2 Resgate após 60 dias.</>, revogada: true },
-  { id: 'faq', v: 'v1 · vigente', nome: 'FAQ aprovado', trecho: <>Respostas comuns, alinhadas ao regulamento.</> },
-  { id: 'kyc', v: 'v1 · vigente', nome: 'Política KYC', trecho: <>3.1 Ficha, <b>comprovante de endereço</b> e origem dos recursos.</> },
-  { id: 'taxas', v: 'v1 · vigente', nome: 'Tabela de taxas', trecho: <>2.1 Tarifa de <b>US$ 10</b> por operação.</> },
-  { id: 'reg2', v: 'v2 · vigente', nome: 'Regulamento', trecho: <>7.2 Resgate a partir de <b>30 dias</b>.</> },
+  { id: 'reg1', v: 'v1, revogado', nome: 'Regulamento', trecho: <>7.2 Resgate após 60 dias.</>, revogada: true },
+  { id: 'faq', v: 'v1, vigente', nome: 'FAQ aprovado', trecho: <>Respostas comuns, alinhadas ao regulamento.</> },
+  { id: 'kyc', v: 'v1, vigente', nome: 'Política KYC', trecho: <>3.1 Ficha, <b>comprovante de endereço</b> e origem dos recursos.</> },
+  { id: 'taxas', v: 'v1, vigente', nome: 'Tabela de taxas', trecho: <>2.1 Tarifa de <b>US$ 10</b> por operação.</> },
+  { id: 'reg2', v: 'v2, vigente', nome: 'Regulamento', trecho: <>7.2 Resgate a partir de <b>30 dias</b>.</> },
 ];
 
-// Home D · Arquivo vivo
 export function HomeD() {
   const [atual, setAtual] = useState(0); // qual pergunta do roteiro está passando
   const [auto, setAuto] = useState(true); // troca sozinha até alguém clicar numa pergunta
@@ -21,7 +20,7 @@ export function HomeD() {
   const numeros = useRef<HTMLDivElement>(null);
   const [riscado, setRiscado] = useState(false);
 
-  // Digita a pergunta letra por letra, mostra a resposta e passa para a próxima
+  // digita a pergunta, mostra a resposta e avança
   useEffect(() => {
     const cena = ROTEIRO[atual];
     setRespondeu(false);
@@ -48,7 +47,6 @@ export function HomeD() {
     return () => timers.forEach(clearTimeout); // limpa os timers ao trocar de pergunta ou sair da página
   }, [atual, auto]);
 
-  // Risca o "60" quando a seção aparece na tela
   useEffect(() => {
     const el = numeros.current;
     if (!el) return;
@@ -105,9 +103,9 @@ export function HomeD() {
       <div className="faixa" aria-hidden="true">
         <div className="faixa-trilho">
           {[0, 1].map((k) => (
-            // a lista aparece duas vezes para a faixa rolar sem emenda
+            // duplicada para a faixa rolar sem emenda
             <Fragment key={k}>
-              <span>Regulamento v2 · item 7.2</span><span>Tabela de taxas · item 2.1</span><span>Política KYC · item 3.1</span><span>FAQ aprovado</span><span>Sem fonte? Chama uma pessoa</span>
+              <span>Regulamento v2, item 7.2</span><span>Tabela de taxas, item 2.1</span><span>Política KYC, item 3.1</span><span>FAQ aprovado</span><span>Sem fonte? Chama uma pessoa</span>
             </Fragment>
           ))}
         </div>

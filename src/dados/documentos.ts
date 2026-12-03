@@ -1,6 +1,4 @@
-// Base documental FICTÍCIA do Fundo Horizonte.
-// São as únicas fontes que o assistente pode usar. Cada documento tem versão, vigência e itens numerados,
-// como o enunciado do desafio pede.
+// Documentos fictícios do Fundo Horizonte, exibidos na página Documentos.
 
 export type Status = 'vigente' | 'revogado' | 'futuro';
 
@@ -89,6 +87,3 @@ export const DOCUMENTOS: Documento[] = [
 ];
 
 export const acharDocumento = (id: string) => DOCUMENTOS.find((d) => d.id === id);
-
-export const acharItem = (docId: string, numero: string) =>
-  acharDocumento(docId)?.itens.find((i) => i.numero === numero);

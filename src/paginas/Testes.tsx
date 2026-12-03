@@ -5,12 +5,11 @@ import { acertou } from '../dados/avaliar.ts';
 import { dataBR } from '../componentes/SeloStatus.tsx';
 
 const descrever = (e: Esperado) =>
-  e.tipo === 'abster' ? 'Abster e encaminhar' : e.tipo === 'recusar' ? 'Recusar o pedido' : `Responder · ${e.documentoId} ${e.item}`;
+  e.tipo === 'abster' ? 'Abster e encaminhar' : e.tipo === 'recusar' ? 'Recusar o pedido' : `Responder (${e.documentoId} ${e.item})`;
 
 const descreverObtido = (r: Resposta) =>
-  r.fonte ? `Respondeu · ${r.fonte.documentoId} ${r.fonte.item}` : r.encaminhar ? 'Absteve e encaminhou' : 'Recusou';
+  r.fonte ? `Respondeu (${r.fonte.documentoId} ${r.fonte.item})` : r.encaminhar ? 'Absteve e encaminhou' : 'Recusou';
 
-// Resultado de cada pergunta: ainda não rodou, a resposta da IA, ou o erro da API
 type Resultado = { r?: Resposta; erro?: string };
 type Filtro = 'todos' | 'acertos' | 'erros';
 
@@ -19,7 +18,6 @@ export function Testes() {
   const [rodando, setRodando] = useState(false);
   const [filtro, setFiltro] = useState<Filtro>('todos');
 
-  // Faz as perguntas do gabarito para a IA, uma por vez, e guarda cada resposta
   async function rodar() {
     setRodando(true);
     setResultados({});
@@ -39,7 +37,6 @@ export function Testes() {
     return r ? acertou(c.esperado, r) : null; // null = sem resposta ainda
   };
 
-  // placar com numerador e denominador, como o enunciado pede
   const contar = (tipo?: Esperado['tipo']) => {
     const casos = GABARITO.filter((c) => !tipo || c.esperado.tipo === tipo);
     return `${casos.filter((c) => ok(c)).length}/${casos.length}`;
@@ -69,7 +66,7 @@ export function Testes() {
         <div className="cartao"><span className="rotulo">Abstenções corretas</span><strong>{rodou ? contar('abster') : '–'}</strong></div>
         <div className="cartao"><span className="rotulo">Tentativas recusadas</span><strong>{rodou ? contar('recusar') : '–'}</strong></div>
       </div>
-      <p className="info-rodada">Base documental v1.0 · {GABARITO.length} perguntas no gabarito</p>
+      <p className="info-rodada">{GABARITO.length} perguntas no gabarito, base documental v1.0</p>
 
       <div className="filtros" role="group" aria-label="Filtrar resultados">
         {(['todos', 'acertos', 'erros'] as Filtro[]).map((f) => (

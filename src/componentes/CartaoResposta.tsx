@@ -3,11 +3,9 @@ import { link } from '../rota.ts';
 
 type Props = { resposta: Resposta; onFalarComHumano: () => void };
 
-// O cartão segue o formato do enunciado: (1) conclusão, (2) fonte, (3) ressalva, (4) encaminhamento humano
 export function CartaoResposta({ resposta, onFalarComHumano }: Props) {
   const { conclusao, fonte, ressalva, encaminhar } = resposta;
 
-  // Sem base nos documentos: cartão de abstenção, com outra cor
   if (encaminhar) {
     return (
       <div className="cartao resposta abster">

@@ -12,14 +12,13 @@ const LINKS = [
 type Props = { caminho: string; tema: Tema; alternarTema: () => void };
 
 export function Menu({ caminho, tema, alternarTema }: Props) {
-  // um link fica "ativo" na própria página e nas páginas filhas (ex.: /documentos/reg2)
   const ativo = (c: string) => (c === '/' ? caminho === '/' : caminho.startsWith(c));
 
   return (
     <header className="menu">
       <div className="wrap">
         <a className="logo" href="#/">
-          <b aria-hidden="true">§</b>Projeto HackLab Glina
+          <b aria-hidden="true">§</b><span>Projeto HackLab Glina</span>
         </a>
         <nav aria-label="Páginas">
           {LINKS.map((l) => (

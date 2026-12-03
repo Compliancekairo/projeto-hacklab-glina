@@ -1,9 +1,4 @@
-/* =====================================================================
-   Estilo das páginas padrão (Chat, Documentos, Testes, Como funciona, Segurança)
-   Paleta da equipe: #E1F3F5 gelo · #22D1EE ciano · #3D5AF1 azul · #0D153A marinho
-   Regra de tema "dia e noite": de noite o fundo vira marinho e os destaques
-   de texto passam de azul para ciano (azul some no marinho).
-   ===================================================================== */
+/* Paleta: #E1F3F5, #22D1EE, #3D5AF1, #0D153A. No tema escuro o destaque de texto vira ciano. */
 
 :root {
   --fundo: #f4fafb;
@@ -60,10 +55,10 @@ p { margin: 0; }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(20px, 4vw); padding-right: max(20px, 4vw); }
 
-/* ---------- menu ---------- */
+/* menu */
 .menu { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borda); }
 .menu .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
-.logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -0.02em; }
+.logo { display: flex; align-items: center; gap: 9px; white-space: nowrap; flex: none; font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -0.02em; }
 .logo b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #22d1ee; color: #0d153a; font-size: 17px; }
 .menu nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; }
 .menu nav a { text-decoration: none; color: var(--suave); font-weight: 600; font-size: 14px; padding: 7px 11px; border-radius: 8px; white-space: nowrap; }
@@ -71,9 +66,11 @@ p { margin: 0; }
 .menu nav a[aria-current='page'] { color: var(--tinta); background: var(--gelo); }
 .btn-tema { display: inline-flex; align-items: center; gap: 6px; font: 700 13px var(--fonte); background: transparent; color: var(--tinta); border: 1.5px solid var(--borda); border-radius: 999px; padding: 7px 13px; cursor: pointer; flex: none; }
 
-/* ---------- botões, selos, cartões ---------- */
+/* botões, selos e cartões */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 15px var(--fonte); padding: 12px 20px; border-radius: 12px; border: 0; text-decoration: none; cursor: pointer; background: var(--botao); color: #fff; }
 .btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.6; cursor: default; filter: none; }
+.btn:disabled { opacity: 0.6; cursor: default; filter: none; }
 .btn-sec { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--borda); }
 .btn-sec:hover { box-shadow: inset 0 0 0 1.5px var(--suave); filter: none; }
 .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; border: 1.5px solid currentColor; }
@@ -86,20 +83,20 @@ p { margin: 0; }
 .cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px; padding: 22px 24px; }
 .rotulo { display: block; font-size: 12px; font-weight: 700; color: var(--suave); margin-bottom: 4px; }
 
-/* ---------- cabeçalho das páginas padrão ---------- */
+/* cabeçalho das páginas */
 .pagina { padding-top: 44px; padding-bottom: 80px; }
 .pagina-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
 .pagina-cab h1 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 800; }
 .pagina-cab p { color: var(--suave); font-size: 17px; max-width: 34em; margin-top: 10px; }
 
-/* ---------- rodapé ---------- */
+/* rodapé */
 .rodape { border-top: 1px solid var(--borda); padding: 22px 0 30px; font-size: 13px; color: var(--suave); }
 .rodape .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .troca-home { display: inline-flex; align-items: center; gap: 6px; }
 .troca-home button { font: 700 12px var(--fonte); width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--borda); background: transparent; color: var(--tinta); cursor: pointer; }
 .troca-home button[aria-pressed='true'] { background: var(--tinta); color: var(--fundo); border-color: var(--tinta); }
 
-/* ---------- cartão de resposta ---------- */
+/* cartão de resposta */
 .resposta { display: grid; gap: 12px; }
 .resposta .conclusao { font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
 .resposta blockquote { margin: 0; background: var(--gelo); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: var(--tinta); }
@@ -113,7 +110,7 @@ p { margin: 0; }
 .aviso-api { border: 1.5px dashed var(--borda); border-radius: 14px; padding: 14px 18px; color: var(--suave); font-size: 15px; margin-bottom: 18px; }
 .aviso-api code { font-size: 14px; background: var(--gelo); padding: 1px 6px; border-radius: 4px; }
 
-/* ---------- modal ---------- */
+/* modal */
 .modal-fundo { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(13, 21, 58, 0.55); }
 .modal { width: 100%; max-width: 440px; display: grid; gap: 14px; box-shadow: 0 30px 60px -20px var(--sombra); }
 .modal h2 { font-size: 22px; font-weight: 800; }
@@ -121,7 +118,7 @@ p { margin: 0; }
 .modal input { width: 100%; font: 500 15px var(--fonte); color: var(--tinta); background: var(--superficie); border: 1.5px solid var(--borda); border-radius: 10px; padding: 10px 12px; }
 .modal .acoes { display: flex; justify-content: flex-end; gap: 10px; }
 
-/* ---------- chat ---------- */
+/* chat */
 .chat { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; min-height: calc(100vh - 64px - 74px); padding-top: 26px; padding-bottom: 26px; max-width: 860px; }
 .chat-topo { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
 .chat-topo h1 { font-size: 28px; font-weight: 800; }
@@ -145,7 +142,7 @@ p { margin: 0; }
 .campo-pergunta:focus-within { border-color: var(--acento); }
 .campo-pergunta input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 16px var(--fonte); color: var(--tinta); outline: none; }
 
-/* ---------- documentos ---------- */
+/* documentos */
 .grade-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .cartao-doc { display: grid; gap: 10px; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
 .cartao-doc:hover { border-color: var(--acento); transform: translateY(-3px); }
@@ -164,8 +161,8 @@ p { margin: 0; }
 .voltar { font-weight: 700; font-size: 14px; color: var(--suave); text-decoration: none; }
 .voltar:hover { color: var(--tinta); }
 
-/* ---------- testes ---------- */
-.placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+/* testes */
+.placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 18px; }
 .placar .cartao { padding: 18px 20px; }
 .placar strong { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .info-rodada { font-size: 13px; color: var(--suave); margin-bottom: 22px; }
@@ -180,7 +177,7 @@ tr:last-child td { border-bottom: 0; }
 .res-ok { color: var(--ok); font-weight: 800; }
 .res-erro { color: var(--perigo); font-weight: 800; }
 
-/* ---------- como funciona ---------- */
+/* como funciona */
 .fluxo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: passo; margin: 8px 0 40px; }
 .fluxo li { list-style: none; counter-increment: passo; background: var(--superficie); border: 1px solid var(--borda); border-radius: 16px; padding: 16px; position: relative; }
 .fluxo li::before { content: counter(passo); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--tinta); color: var(--fundo); font-weight: 800; margin-bottom: 10px; }
@@ -194,7 +191,7 @@ tr:last-child td { border-bottom: 0; }
 .equipe .cartao { text-align: center; display: grid; gap: 6px; justify-items: center; }
 .avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--gelo); font-weight: 800; color: var(--acento); }
 
-/* ---------- segurança ---------- */
+/* segurança */
 .ataques { display: grid; gap: 16px; }
 .ataque { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .ataque .tentativa { font-size: 18px; font-weight: 700; }
@@ -202,6 +199,7 @@ tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 860px) {
   .menu .wrap { gap: 12px; }
+  .logo span { display: none; }
   .menu nav a { padding: 7px 8px; }
   .fluxo { grid-template-columns: 1fr; }
   .fluxo li:not(:last-child)::after { display: none; }

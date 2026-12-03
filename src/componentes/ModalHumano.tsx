@@ -2,12 +2,11 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 type Props = { pergunta: string; onFechar: () => void };
 
-// Janela "Falar com um atendente". Ainda não envia para lugar nenhum: só mostra um protocolo de exemplo.
+// Ainda não envia nada: só gera um protocolo de exemplo.
 export function ModalHumano({ pergunta, onFechar }: Props) {
   const [protocolo, setProtocolo] = useState<string | null>(null);
   const campo = useRef<HTMLInputElement>(null);
 
-  // foca o campo ao abrir e fecha com a tecla Esc
   useEffect(() => {
     campo.current?.focus();
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && onFechar();

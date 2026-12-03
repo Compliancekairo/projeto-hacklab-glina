@@ -1,5 +1,4 @@
-/* Home D · Arquivo vivo — pilha 3D dos documentos; a página faz as perguntas sozinha e a folha certa sai da pilha.
-   Tema: de noite as folhas são marinho e a escolhida acende; de dia são papel e a escolhida ganha contorno azul. */
+/* Home D */
 .home-d {
   --fundo: #e1f3f5; --tinta: #0d153a; --suave: #4f5a80; --glifo: #cbe6eb; --marca: #3d5af1;
   --folha: #ffffff; --folha-borda: #b9d3da; --folha-tinta: #0d153a; --folha-suave: #5a6488; --barra: #d7e6ea;
@@ -88,7 +87,7 @@
 
 @media (max-width: 960px) {
   .home-d .hero { grid-template-columns: 1fr; }
-  .home-d .palco { height: 440px; }
+  .home-d .palco { height: 440px; margin-top: 170px; }
   .home-d .pilha { width: 250px; height: 310px; }
   .home-d .versoes .grade { grid-template-columns: 1fr; }
 }

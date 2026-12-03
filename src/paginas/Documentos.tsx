@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { DOCUMENTOS, acharDocumento } from '../dados/documentos.ts';
 import { SeloStatus, vigencia } from '../componentes/SeloStatus.tsx';
 
-// Lista das fontes oficiais
 export function Documentos() {
   return (
     <section className="wrap pagina">
@@ -16,7 +15,7 @@ export function Documentos() {
         {DOCUMENTOS.map((d) => (
           <a key={d.id} className={`cartao cartao-doc ${d.status}`} href={`#/documentos/${d.id}`}>
             <h2>{d.titulo} {d.versao}</h2>
-            <p className="meta">{vigencia(d.inicio, d.fim)} · {d.itens.length} itens</p>
+            <p className="meta">{vigencia(d.inicio, d.fim)}, {d.itens.length} itens</p>
             <div className="selos"><SeloStatus status={d.status} /><span className="selo selo-ficticio">Fictício</span></div>
           </a>
         ))}
@@ -25,11 +24,9 @@ export function Documentos() {
   );
 }
 
-// Um documento aberto, com o item citado em destaque (ex.: #/documentos/reg2?item=7.2)
 export function DocumentoAberto({ id, itemCitado }: { id: string; itemCitado?: string }) {
   const doc = acharDocumento(id);
 
-  // rola até o item citado
   useEffect(() => {
     if (itemCitado) document.getElementById('item-' + itemCitado)?.scrollIntoView({ block: 'center' });
   }, [itemCitado]);
@@ -70,7 +67,7 @@ export function DocumentoAberto({ id, itemCitado }: { id: string; itemCitado?: s
         {doc.itens.map((i) => (
           <p key={i.numero} id={'item-' + i.numero} className={`doc-item ${i.numero === itemCitado ? 'citado' : ''}`}>
             <b>{i.numero}</b>
-            <span>{i.texto}{i.numero === itemCitado && <strong> · citado no chat</strong>}</span>
+            <span>{i.texto}{i.numero === itemCitado && <strong> (citado no chat)</strong>}</span>
           </p>
         ))}
       </div>
