@@ -13,20 +13,11 @@ venv/
 __pycache__/
 auditoria_chat.jsonl
 
-IA_1_MODEL = "gemini-2.5-flash"
-IA_1_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{IA_1_MODEL}:generateContent"
-IA_1_KEY = "CHAVE_REMOVIDA"
-IA_1_FORMATO="gemini"
-IA_1_BUSCA=sim
-
-IA_2_MODEL="gemini-2.5-flash"
-IA_2_URL="https://generativelanguage.googleapis.com/v1beta/models"
-IA_2_KEY=
-IA_2_FORMATO=gemini
-IA_2_BUSCA=sim
-
-IA_3_URL=https://generativelanguage.googleapis.com/v1beta/models
-IA_3_KEY=SUA_NOVA_CHAVE
-IA_3_MODEL=gemini-2.5-flash
-IA_3_FORMATO=gemini
-IA_3_BUSCA=sim
+IAS = [
+    {
+        "modelo": "gemini-2.5-flash",
+        "url": f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+        "chave": "CHAVE_REMOVIDA",
+        "formato": "gemini",
+        "busca": True,
+    },
