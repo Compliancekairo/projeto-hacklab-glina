@@ -64,7 +64,7 @@ def perguntar(dados: RequisicaoPergunta):
 @app.get("/logs")
 def listar_logs():
     try:
-        with open("auditoria_chat.jsonl", "r", encoding="utf-8") as arquivo:
+        with open("/tmp/auditoria_chat.jsonl", "r", encoding="utf-8") as arquivo:
             return [json.loads(linha) for linha in arquivo]
     except FileNotFoundError:
         return []
