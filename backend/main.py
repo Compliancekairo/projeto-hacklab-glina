@@ -44,7 +44,7 @@ def registrar_auditoria(pergunta: str, data_ref: str, resposta: dict):
         "ressalva": resposta.get("ressalva"),
         "encaminhar": resposta.get("encaminhar"),
     }
-    with open("auditoria_chat.jsonl", "a", encoding="utf-8") as arquivo:
+    with open("/tmp/auditoria_chat.jsonl", "a", encoding="utf-8") as arquivo:
         arquivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 # --- Rotas ---
