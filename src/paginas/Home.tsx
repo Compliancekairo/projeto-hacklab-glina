@@ -1,7 +1,7 @@
-import './home-d.css';
+import './home.css';
 import { useEffect, useState, type CSSProperties } from 'react';
-import { link } from '../../rota.ts';
-import { ROTEIRO, semMovimento } from './roteiro.ts';
+import { link } from '../rota.ts';
+import { ROTEIRO, semMovimento } from '../dados/roteiro.ts';
 
 // --i = posição na pilha (0 embaixo)
 const FOLHAS = [
@@ -12,7 +12,7 @@ const FOLHAS = [
   { id: 'reg2', v: 'v2, vigente', nome: 'Regulamento', trecho: <>7.2 Resgate a partir de <b>30 dias</b>.</> },
 ];
 
-export function HomeD() {
+export function Home() {
   const [atual, setAtual] = useState(0); // qual pergunta do roteiro está passando
   const [auto, setAuto] = useState(true); // troca sozinha até alguém clicar numa pergunta
   const [digitado, setDigitado] = useState('');
@@ -49,7 +49,7 @@ export function HomeD() {
   const ativa = respondeu ? cena.documentoId : null;
 
   return (
-    <div className="home-d">
+    <div className="home">
       <div className="wrap">
         <section className="hero">
           <div>

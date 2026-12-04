@@ -92,9 +92,6 @@ p { margin: 0; }
 /* rodapé */
 .rodape { border-top: 1px solid var(--borda); padding: 22px 0 30px; font-size: 13px; color: var(--suave); }
 .rodape .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.troca-home { display: inline-flex; align-items: center; gap: 6px; }
-.troca-home button { font: 700 12px var(--fonte); width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--borda); background: transparent; color: var(--tinta); cursor: pointer; }
-.troca-home button[aria-pressed='true'] { background: var(--tinta); color: var(--fundo); border-color: var(--tinta); }
 
 /* cartão de resposta */
 .resposta { display: grid; gap: 12px; }

@@ -1,4 +1,4 @@
-// Textos fixos das demonstrações das Homes D e M (não passam pela API).
+// Textos fixos da demonstração da Home (não passam pela API).
 
 export type Cena = { pergunta: string; documentoId: string | null; conclusao: string; citacao: string };
 

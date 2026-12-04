@@ -1,26 +1,20 @@
 import { useRota } from './rota.ts';
-import { useTema, useVariante } from './preferencias.ts';
+import { useTema } from './preferencias.ts';
 import { Menu } from './componentes/Menu.tsx';
 import { Rodape } from './componentes/Rodape.tsx';
-import { HomeA } from './paginas/homes/HomeA.tsx';
-import { HomeD } from './paginas/homes/HomeD.tsx';
-import { HomeM } from './paginas/homes/HomeM.tsx';
+import { Home } from './paginas/Home.tsx';
 import { Chat } from './paginas/Chat.tsx';
 import { Documentos, DocumentoAberto } from './paginas/Documentos.tsx';
 import { Testes } from './paginas/Testes.tsx';
 import { ComoFunciona } from './paginas/ComoFunciona.tsx';
 import { Seguranca } from './paginas/Seguranca.tsx';
 
-const HOMES = { A: HomeA, D: HomeD, M: HomeM };
-
 export default function App() {
   const { caminho, params } = useRota();
   const { tema, alternarTema } = useTema();
-  const { variante, setVariante } = useVariante();
 
   let pagina;
   if (caminho === '/') {
-    const Home = HOMES[variante];
     pagina = <Home />;
   } else if (caminho === '/chat') {
     // key nova reinicia o chat quando chega outra pergunta pela URL
@@ -49,7 +43,7 @@ export default function App() {
     <>
       <Menu caminho={caminho} tema={tema} alternarTema={alternarTema} />
       <main>{pagina}</main>
-      <Rodape variante={variante} setVariante={setVariante} />
+      <Rodape />
     </>
   );
 }
