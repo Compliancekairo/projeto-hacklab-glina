@@ -5,7 +5,7 @@ import requests
 from dotenv import load_dotenv
 
 from documentos import filtrar_vigentes_na_data, montar_fonte
-
+from .gitignore import IA
 load_dotenv()
 
 MAX_IAS = 3 
@@ -23,24 +23,6 @@ _em_espera: dict[str, float] = {}
 
 class ProvedorIndisponivel(Exception):
     """Essa IA não respondeu. Quem chama deve tentar a próxima."""
-
-IA_1_MODEL = "gemini-2.5-flash"
-IA_1_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{IA_1_MODEL}:generateContent"
-IA_1_KEY = "CHAVE_REMOVIDA"
-IA_1_FORMATO="gemini"
-IA_1_BUSCA=sim
-
-IA_2_MODEL="gemini-2.5-flash"
-IA_2_URL="https://generativelanguage.googleapis.com/v1beta/models"
-IA_2_KEY=
-IA_2_FORMATO=gemini
-IA_2_BUSCA=sim
-
-IA_3_URL=https://generativelanguage.googleapis.com/v1beta/models
-IA_3_KEY=SUA_NOVA_CHAVE
-IA_3_MODEL=gemini-2.5-flash
-IA_3_FORMATO=gemini
-IA_3_BUSCA=sim
 
 def _env(nome: str) -> str:
     return (os.environ.get(nome) or "").strip()
