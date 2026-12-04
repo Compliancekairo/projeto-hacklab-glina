@@ -1,7 +1,7 @@
+#ia_service
 import os
 import requests
-
-from documentos import montar_fonte
+from documentos import filtrar_vigentes_na_data, montar_fonte
 
 MODELO = "gemini-2.5-flash"
 $env:API_KEY = os.environ.get("CHAVE_REMOVIDA")
