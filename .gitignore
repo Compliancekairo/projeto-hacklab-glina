@@ -15,9 +15,9 @@ auditoria_chat.jsonl
 
 IAS = [
     {
-        "modelo": "gemini-2.5-flash",
         "url": f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
         "chave": "CHAVE_REMOVIDA",
+        "modelo": "gemini-2.5-flash",
         "formato": "gemini",
         "busca": True,
     },
