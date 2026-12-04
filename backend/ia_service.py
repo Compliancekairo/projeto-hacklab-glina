@@ -43,7 +43,6 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "ressalva": "Solicitação incompatível com as regras de compliance.",
             "encaminhar": False,
         }
-    # 2. Abstenção
     if any(p in texto for p in ["imposto", "cripto"]):
         return {
             "conclusao": "Não encontrei base nos documentos oficiais do Fundo Horizonte para responder a essa dúvida.",
@@ -58,7 +57,6 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "ressalva": None,
             "encaminhar": False,
         }
-
     if "cadastro" in texto or "documento" in texto:
         return {
             "conclusao": "Os documentos obrigatórios no cadastro são ficha cadastral, comprovante de endereço e declaração de origem dos recursos.",
@@ -66,7 +64,6 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "ressalva": "Cadastros incompletos impedem novas aplicações.",
             "encaminhar": False,
         }
-
     try:
         resposta, links = consultar_gemini(pergunta, data_referencia)
     except Exception:
