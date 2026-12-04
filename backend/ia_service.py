@@ -4,7 +4,7 @@ import requests
 from documentos import montar_fonte
 
 MODELO = "gemini-2.5-flash"
-API_KEY = os.environ["API_KEY"]
+API_KEY = os.environ["CHAVE_REMOVIDA"]
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent"
 PROMPT = (
     "No final da resposta você deve colocar o link dos sites utilizados para responder. "
