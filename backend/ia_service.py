@@ -82,8 +82,8 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "encaminhar": True,
         }
     return {
-        "conclusao": resposta,
-        "fonte": {"links": links},
+        "conclusao": f"{resposta}\n{links[0]}",
+        
         "ressalva": None,
         "encaminhar": False,
     }
