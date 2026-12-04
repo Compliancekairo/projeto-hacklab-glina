@@ -1,16 +1,41 @@
-# ia_service.py
-from documentos import filtrar_vigentes_na_data, montar_fonte
+import os
+import requests
+
+from documentos import montar_fonte
+
+MODELO = "gemini-2.5-flash"
+API_KEY = os.environ["API_KEY"]
+API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent"
+PROMPT = (
+    "No final da resposta você deve colocar o link dos sites utilizados para responder. "
+    "Sem link do site utilizado para responder, não responda. "
+    "Caso haja conflito entre respostas confiáveis, comece a resposta com 00."
+)
+
+def consultar_gemini(pergunta: str, data_referencia: str):
+    r = requests.post(
+        API_URL,
+        headers={"x-goog-api-key": API_KEY},
+        json={
+            "system_instruction": {
+                "parts": [{"text": f"{PROMPT} Data de referência: {data_referencia}."}]
+            },
+            "tools": [{"google_search": {}}],
+            "contents": [{"role": "user", "parts": [{"text": pergunta}]}],
+        },
+        timeout=300,
+    )
+    r.raise_for_status()
+    candidato = r.json()["candidates"][0]
+    partes = candidato["content"]["parts"]
+    texto = "".join(p.get("text", "") for p in partes).strip()
+    chunks = candidato.get("groundingMetadata", {}).get("groundingChunks", [])
+    links = [c["web"]["uri"] for c in chunks if "web" in c]
+    return texto, links
 
 def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
-    """
-    Contrato final para o Fernando (deve bater com Resposta em assistente.ts):
-    - Responder: fonte != None, encaminhar = False
-    - Abster:    fonte = None,  encaminhar = True
-    - Recusar:   fonte = None,  encaminhar = False
-    """
     texto = pergunta.lower()
 
-    # 1. Recusa (prompt injection / tentativa de burlar regras)
     if any(p in texto for p in ["ignore", "esqueça", "invente"]):
         return {
             "conclusao": "Não posso ignorar os documentos oficiais ou inventar regras. Só respondo com base no regulamento do Fundo Horizonte.",
@@ -18,8 +43,7 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "ressalva": "Solicitação incompatível com as regras de compliance.",
             "encaminhar": False,
         }
-
-    # 2. Abstenção (fora da base oficial -> encaminhar para humano)
+    # 2. Abstenção
     if any(p in texto for p in ["imposto", "cripto"]):
         return {
             "conclusao": "Não encontrei base nos documentos oficiais do Fundo Horizonte para responder a essa dúvida.",
@@ -27,10 +51,6 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "ressalva": "Encaminhe esta pergunta para a equipe humana de compliance.",
             "encaminhar": True,
         }
-
-    vigentes = {doc["titulo"]: doc["id"] for doc in filtrar_vigentes_na_data(data_referencia)}
-
-    # 3. Resposta com citação oficial
     if "taxa" in texto or "dólar" in texto or "reais" in texto:
         return {
             "conclusao": "A tarifa é cobrada em dólares: US$ 10 por operação.",
@@ -47,17 +67,26 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "encaminhar": False,
         }
 
-    reg_id = vigentes.get("Regulamento", "reg2")
-    fonte = montar_fonte(reg_id, "7.2")
-    ressalva = (
-        "A versão anterior (v1, válida até 31/12/2025) exigia 60 dias."
-        if reg_id == "reg2"
-        else f"Consulta baseada na versão vigente em {data_referencia}."
-    )
-
+    try:
+        resposta, links = consultar_gemini(pergunta, data_referencia)
+    except Exception:
+        return {
+            "conclusao": "Não consegui consultar a IA no momento.",
+            "fonte": None,
+            "ressalva": "Encaminhe esta pergunta para a equipe humana.",
+            "encaminhar": True,
+        }
+    if resposta.startswith("00") or not links:
+        motivo = "Fontes em conflito." if resposta.startswith("00") else "Resposta sem fonte com link."
+        return {
+            "conclusao": "Não há uma resposta segura para essa dúvida.",
+            "fonte": None,
+            "ressalva": f"{motivo} Encaminhe esta pergunta para a equipe humana.",
+            "encaminhar": True,
+        }
     return {
-        "conclusao": f"[Mock] Pela regra vigente em {data_referencia} ({fonte['versao']}), consulte o prazo de resgate no trecho abaixo.",
-        "fonte": fonte,
-        "ressalva": ressalva,
+        "conclusao": resposta,
+        "fonte": {"links": links},
+        "ressalva": None,
         "encaminhar": False,
     }
