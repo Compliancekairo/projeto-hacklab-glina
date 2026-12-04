@@ -8,3 +8,7 @@ dist
 # pastas de ferramentas locais (não fazem parte do site)
 .claude/
 .impeccable/
+venv/
+.env
+__pycache__/
+auditoria_chat.jsonl
