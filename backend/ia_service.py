@@ -100,8 +100,6 @@ def _formato_gemini(nome, url, chave, modelo, pergunta, sistema):
     return texto.strip(), links
 
 
-# Para uma IA com outro formato: escreva uma função parecida, registre aqui
-# e use IA_n_FORMATO=<nome> no .env.
 FORMATOS = {
     "padrao": _formato_padrao,
     "gemini": _formato_gemini,
