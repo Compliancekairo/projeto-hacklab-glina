@@ -2,6 +2,7 @@ import logging
 import os
 from pathlib import Path
 
+<<<<<<< HEAD
 import requests
 from dotenv import load_dotenv
 
@@ -18,6 +19,16 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 
 API_KEY = (os.environ.get("API_KEY") or "").strip()
 MODELO = (os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash").strip()
+=======
+from documentos import montar_fonte, filtrar_vigentes_na_data
+
+# A chave vem da variável de ambiente da Vercel; chaves.py (fora do git) é só para rodar local.
+try:
+    from chaves import API_KEY
+except ImportError:
+    API_KEY = os.environ.get("API_KEY") or os.environ.get("GEMINI_API_KEY") or os.environ.get("IA_1_KEY")
+MODELO = "gemini-3.5-flash"
+>>>>>>> origin/main
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent"
 TIMEOUT_SEGUNDOS = float(os.environ.get("GEMINI_TIMEOUT", "60"))
 MARCADOR_SEM_BASE = "SEM_BASE"
@@ -185,6 +196,22 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "encaminhar": True,
         }
 
+    if "resgat" in texto:
+        vigentes = {d["titulo"]: d["id"] for d in filtrar_vigentes_na_data(data_referencia)}
+        reg_id = vigentes.get("Regulamento", "reg2")
+        fonte = montar_fonte(reg_id, "7.2")
+        ressalva = (
+            "A versão anterior (v1, válida até 31/12/2025) exigia 60 dias."
+            if reg_id == "reg2"
+            else f"Consulta baseada na versão vigente em {data_referencia}."
+        )
+        return {
+            "conclusao": f"Pela regra vigente em {data_referencia} ({fonte['versao']}): {fonte['trecho']}",
+            "fonte": fonte,
+            "ressalva": ressalva,
+            "encaminhar": False,
+        }
+
     if "taxa" in texto or "dólar" in texto or "reais" in texto:
         return {
             "conclusao": "A tarifa é cobrada em dólares: US$ 10 por operação.",
@@ -243,7 +270,19 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
     # (documento/versão/item) que não existe.
     return {
         "conclusao": resposta,
+<<<<<<< HEAD
         "fonte": None,
         "ressalva": "Resposta gerada pela IA (Gemini) com base exclusiva nos documentos oficiais do projeto.",
+=======
+        # A API só aceita fonte no formato Fonte (documentoId, documento, versao, item, trecho).
+        "fonte": {
+            "documentoId": "web",
+            "documento": "Pesquisa na web (Gemini)",
+            "versao": data_referencia,
+            "item": "1",
+            "trecho": "\n".join(links),
+        },
+        "ressalva": None,
+>>>>>>> origin/main
         "encaminhar": False,
     }

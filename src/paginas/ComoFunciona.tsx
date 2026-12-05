@@ -6,8 +6,13 @@ const PASSOS = [
   { t: 'Responde ou encaminha', d: 'Com fonte, ou para um atendente quando não há base.' },
 ];
 
-// TODO: nomes da equipe
-const EQUIPE = ['Front-end', 'Back-end', 'Dados e IA', 'Qualidade e entrega'];
+// Equipe Kairo Tec (nomes como estão na inscrição do HackLab)
+const EQUIPE = [
+  { nome: 'Anna Vitória Rosa Pedro', iniciais: 'AV' },
+  { nome: 'Tiago Abreu', iniciais: 'TA' },
+  { nome: 'Fernando Capinam', iniciais: 'FC' },
+  { nome: 'Cauã Fonseca Galvão', iniciais: 'CG' },
+];
 
 export function ComoFunciona() {
   return (
@@ -47,16 +52,16 @@ export function ComoFunciona() {
 
       <h2 className="secao-titulo">Declaração de uso de IA</h2>
       <div className="cartao" style={{ marginBottom: 40 }}>
-        <p>[A equipe escreve aqui: quais ferramentas de IA foram usadas, em quais partes do projeto e o que foi revisado por pessoas.]</p>
+        <p>No produto, a API pode consultar o modelo Gemini (Google) para perguntas fora das regras. As respostas sobre resgate, taxas, cadastro, abstenção e recusa vêm direto dos documentos fictícios, sem modelo.</p>
+        <p>No desenvolvimento, usamos assistentes de IA (entre eles o Claude, da Anthropic) para apoiar código, textos, documentos fictícios, gabarito e o vídeo pitch. Tudo foi revisado e testado pela equipe.</p>
       </div>
 
-      <h2 className="secao-titulo">Equipe</h2>
+      <h2 className="secao-titulo">Equipe Kairo Tec</h2>
       <div className="equipe">
-        {EQUIPE.map((papel) => (
-          <div key={papel} className="cartao">
-            <span className="avatar" aria-hidden="true">?</span>
-            <b>[Nome]</b>
-            <span style={{ fontSize: 14, color: 'var(--suave)' }}>{papel}</span>
+        {EQUIPE.map((p) => (
+          <div key={p.nome} className="cartao">
+            <span className="avatar" aria-hidden="true">{p.iniciais}</span>
+            <b>{p.nome}</b>
           </div>
         ))}
       </div>
