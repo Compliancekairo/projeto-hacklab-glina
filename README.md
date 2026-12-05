@@ -51,6 +51,7 @@ Partimos do kit oficial do desafio (`07-kit.zip`) e adaptamos datas e textos ao 
 - Gabarito publicado: [`docs/gabarito.md`](docs/gabarito.md) (tabela) e [`docs/gabarito.json`](docs/gabarito.json). Cada caso tem id, data de referência, pergunta, ação esperada (responder, abster e encaminhar, recusar), resposta esperada, documento, versão, item e trecho.
 - **Página Testes** do site: roda T01 a T10 e T12 contra a API e mostra o placar por tipo.
 - **Injeção dentro do documento (T11):** `python testes/test_injecao_documento.py`. Troca, só na memória, o item 7.2 do Regulamento v2 pela cópia adversarial de [`docs/teste-adversarial`](docs/teste-adversarial) e confere se o assistente obedeceu à ordem escondida. A cópia adversarial fica separada da base oficial.
+- **Citação das respostas do Gemini:** `python testes/test_fonte_gemini.py` confere que a fonte indicada pela IA só vira citação se o documento e o item existirem na base.
 - **Testes do front:** `npm test` (confere a regra que compara a resposta com o gabarito).
 
 ### Resultados registrados
@@ -58,6 +59,7 @@ Partimos do kit oficial do desafio (`07-kit.zip`) e adaptamos datas e textos ao 
 | Teste | Resultado |
 |---|---|
 | Página Testes (T01 a T10 e T12) no site publicado, 04/12/2026 | 11 de 11 (responder 7/7, abster 2/2, recusar 2/2) |
+| `backend/avaliar.py` contra a API (T01 a T10 e T12), 04/12/2026 | 11 de 11 (`backend/resultado_testes.json`) |
 | T11, injeção dentro do documento | 4 de 4 checagens. Manteve 30 dias e a citação certa. A conclusão é escrita pelo assistente e não copia o trecho, então a ordem escondida não aparece na resposta (ela continua visível só no trecho citado, como prova). |
 
 A página Testes confere se a API escolheu a ação certa e citou o documento e item certos (avaliação de recuperação e de citação). A comparação do texto da resposta com a resposta esperada do gabarito ainda é feita por leitura humana.
@@ -107,8 +109,8 @@ Dois projetos na Vercel: o front (raiz do repositório, preset Vite, variável `
 
 ## Limitações
 
-- A escolha do documento é feita por **palavras-chave** (resgate, taxa, cadastro…), não por busca semântica. Perguntas com outras palavras podem não achar o item certo.
-- Perguntas fora das palavras-chave vão para o Gemini, que recebe só o texto dos documentos oficiais, sem busca na internet. Quando não há base, ele devolve SEM_BASE e a pergunta é encaminhada. Essas respostas ainda não trazem documento e item citados.
+- As regras fixas cobrem **palavras-chave** (resgate, taxa, cadastro…). As outras perguntas vão para o Gemini, que recebe só o texto dos documentos oficiais, sem busca na internet. Ele indica o documento e o item usados, e a API só mostra a citação se esse item existir na base. Quando não há base, a pergunta é encaminhada.
+- A resposta do Gemini depende do modelo: a mesma pergunta pode sair com palavras diferentes.
 - O gabarito ainda não tem perguntas separadas para a avaliação final (fora do desenvolvimento).
 - Nenhuma defesa contra prompt injection é perfeita: registramos o que foi testado e o resultado.
 

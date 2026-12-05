@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 from pathlib import Path
 
 import requests
@@ -25,8 +26,21 @@ PROMPT = (
     "Responda exclusivamente com base nos documentos oficiais fornecidos nesta conversa. "
     "Não use conhecimento próprio, não pesquise na internet e não invente informação. "
     f"Se os documentos oficiais não tiverem a resposta, responda apenas {MARCADOR_SEM_BASE}. "
-    "Caso haja conflito entre documentos oficiais, comece a resposta com 00."
+    "Caso dois documentos oficiais vigentes se contradigam sobre a resposta, comece a resposta com 00. "
+    "Na última linha, escreva apenas FONTE: <id do documento> <número do item> do item que sustenta a resposta, "
+    "por exemplo FONTE: taxas 2.1."
 )
+# Última linha pedida no PROMPT, ex.: "FONTE: taxas 2.1"
+LINHA_FONTE = re.compile(r"\s*[*`]*FONTE[*`]*:?[*`\s]*([\w-]+)[`\s]+(?:item\s*)?([\d.]*\d)[.*`\s]*$", re.IGNORECASE)
+
+
+def separar_fonte(resposta: str) -> tuple[str, dict | None]:
+    """Tira a linha FONTE da resposta e devolve (texto, fonte). A fonte só vale se o
+    documento e o item existirem na base: montar_fonte devolve None para os inventados."""
+    achou = LINHA_FONTE.search(resposta)
+    if not achou:
+        return resposta, None
+    return resposta[: achou.start()].strip(), montar_fonte(achou.group(1).lower(), achou.group(2))
 
 
 class ErroGemini(Exception):
@@ -262,12 +276,11 @@ def gerar_resposta_ia(pergunta: str, data_referencia: str) -> dict:
             "encaminhar": True,
         }
 
-    # A resposta veio do Gemini com base apenas nos documentos oficiais. A IA não
-    # informa qual documento/item usou, então não montamos um campo "fonte"
-    # (documento/versão/item) que não existe.
+    # A IA indica o item usado na linha FONTE; só vira citação se existir na base.
+    resposta, fonte = separar_fonte(resposta)
     return {
         "conclusao": resposta,
-        "fonte": None,
+        "fonte": fonte,
         "ressalva": "Resposta gerada pela IA (Gemini) com base exclusiva nos documentos oficiais do projeto.",
         "encaminhar": False,
     }

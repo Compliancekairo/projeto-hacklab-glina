@@ -60,6 +60,7 @@ export const DOCUMENTOS: Documento[] = [
     itens: [
       { numero: '1', texto: 'Quando posso pedir o resgate? A partir de 30 dias da aplicação, conforme o Regulamento v2, item 7.2.' },
       { numero: '2', texto: 'A tarifa é cobrada em qual moeda? Em dólares, conforme a Tabela de Taxas, item 2.1.' },
+      { numero: '3', texto: 'Se a FAQ e o Regulamento disserem coisas diferentes, qual vale? O Regulamento vigente prevalece sobre a FAQ.' },
     ],
   },
   {
