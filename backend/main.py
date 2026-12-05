@@ -19,7 +19,7 @@ logger = logging.getLogger("main")
 # Caminho que funciona no Linux (/tmp) e no Windows (%TEMP%).
 ARQUIVO_AUDITORIA = Path(tempfile.gettempdir()) / "auditoria_chat.jsonl"
 
-app = FastAPI(title="API Kairo Tec - Compliance")
+app = FastAPI(title="API Complya - Compliance")
 
 if not api_key_configurada():
     logger.warning(
@@ -77,7 +77,7 @@ def registrar_auditoria(pergunta: str, data_ref: str, resposta: dict):
 # --- Rotas ---
 @app.get("/")
 def verificar_status():
-    return {"status": "API Kairo Tec online"}
+    return {"status": "API Complya online"}
 
 @app.post("/perguntar", response_model=Resposta)
 def perguntar(dados: RequisicaoPergunta):

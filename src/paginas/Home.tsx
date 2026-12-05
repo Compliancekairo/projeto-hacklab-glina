@@ -54,7 +54,7 @@ export function Home() {
         <section className="hero">
           <div>
             <h1>Pergunte. <span className="contorno">A gente</span> mostra a regra.</h1>
-            <p className="sub">Dúvidas sobre resgate, taxas ou cadastro respondidas em segundos, com o documento, a versão e o item de onde saiu cada resposta.</p>
+            <p className="sub">O Complya responde em segundos dúvidas sobre resgate, taxas ou cadastro, com o documento, a versão e o item de onde saiu cada resposta.</p>
             <div className="console" aria-live="polite"><span className="eu">Você</span><span className="digitando">{digitado}</span></div>
             <div className="chips" aria-label="Perguntas de exemplo">
               {ROTEIRO.map((c, i) => (

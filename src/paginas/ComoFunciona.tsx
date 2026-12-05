@@ -20,7 +20,7 @@ export function ComoFunciona() {
       <div className="pagina-cab">
         <div>
           <h1>Como funciona</h1>
-          <p>Regras de fundos ficam espalhadas em vários documentos, e algumas versões já não valem. O assistente lê só as fontes oficiais, responde com o trecho exato e admite quando não sabe.</p>
+          <p>Regras de fundos ficam espalhadas em vários documentos, e algumas versões já não valem. O Complya lê só as fontes oficiais, responde com o trecho exato e admite quando não sabe.</p>
         </div>
       </div>
 

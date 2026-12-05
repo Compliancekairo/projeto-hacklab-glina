@@ -1,6 +1,6 @@
-# Kairo Tec — Compliance que fala português
+# Complya — Compliance que fala português
 
-Assistente que responde em português simples dúvidas sobre as regras de um fundo **fictício** (Fundo Horizonte). Cada resposta cita o documento, a versão e o item usados. Quando não há base nos documentos, o assistente diz que não sabe e encaminha a pergunta para uma pessoa.
+Projeto da equipe **Kairo Tec**. O Complya é um assistente que responde em português simples dúvidas sobre as regras de um fundo **fictício** (Fundo Horizonte). Cada resposta cita o documento, a versão e o item usados. Quando não há base nos documentos, o assistente diz que não sabe e encaminha a pergunta para uma pessoa.
 
 Desafio **D-7 · Compliance que fala português** do HackLab Glina 2026.
 
