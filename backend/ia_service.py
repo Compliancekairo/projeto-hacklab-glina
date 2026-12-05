@@ -5,7 +5,6 @@ import requests
 from dotenv import load_dotenv
 
 from documentos import filtrar_vigentes_na_data, montar_fonte
-from .gitignore import IA
 load_dotenv()
 
 MAX_IAS = 3 

@@ -13,14 +13,6 @@ venv/
 __pycache__/
 auditoria_chat.jsonl
 
-IAS = [
-    {
-        "url": f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-        "chave": "CHAVE_REMOVIDA",
-        "modelo": "gemini-2.5-flash",
-        "formato": "gemini",
-        "busca": True,
-    },
 
 # material de entrega (resumo, pitch, slides): fica fora do repositório
 entrega/
