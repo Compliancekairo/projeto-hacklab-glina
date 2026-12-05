@@ -21,3 +21,6 @@ IAS = [
         "formato": "gemini",
         "busca": True,
     },
+
+# material de entrega (resumo, pitch, slides): fica fora do repositório
+entrega/
