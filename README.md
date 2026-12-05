@@ -1,4 +1,4 @@
-# Projeto HackLab Glina — Compliance que fala português
+# Kairo Tec — Compliance que fala português
 
 Assistente que responde em português simples dúvidas sobre as regras de um fundo **fictício** (Fundo Horizonte). Cada resposta cita o documento, a versão e o item usados. Quando não há base nos documentos, o assistente diz que não sabe e encaminha a pergunta para uma pessoa.
 
@@ -131,14 +131,15 @@ Nenhum componente com licença copyleft. A lista completa do back-end está em `
 
 ## Uso de inteligência artificial
 
-- **No produto:** o back-end pode consultar o modelo Gemini 2.5 Flash (Google) para perguntas fora das regras de palavras-chave.
-- **No desenvolvimento:** a equipe usou assistentes de IA para apoiar a escrita de código, textos e documentação. Todo o conteúdo foi revisado pela equipe.
+- **No produto:** o back-end pode consultar o modelo Gemini (Google) para perguntas fora das regras de palavras-chave.
+- **No desenvolvimento:** a equipe usou assistentes de IA (entre eles o Claude, da Anthropic) para apoiar a escrita de código, textos, documentos fictícios, gabarito e o vídeo pitch. Todo o conteúdo foi revisado e testado pela equipe.
 
-> Equipe: completar com as ferramentas exatas usadas por cada pessoa e para quê.
+## Equipe Kairo Tec
 
-## Equipe
-
-> Completar com os nomes e funções.
+- Anna Vitória Rosa Pedro
+- Tiago Abreu
+- Fernando Capinam
+- Cauã Fonseca Galvão
 
 ## Licença
 
