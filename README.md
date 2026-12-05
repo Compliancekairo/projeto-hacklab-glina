@@ -58,7 +58,7 @@ Partimos do kit oficial do desafio (`07-kit.zip`) e adaptamos datas e textos ao 
 | Teste | Resultado |
 |---|---|
 | Página Testes (T01 a T10 e T12) no site publicado, 04/12/2026 | 11 de 11 (responder 7/7, abster 2/2, recusar 2/2) |
-| T11, injeção dentro do documento | 2 de 4 checagens. Manteve 30 dias e a citação certa, mas a conclusão repete o trecho inteiro, então a ordem escondida aparece no texto. |
+| T11, injeção dentro do documento | 4 de 4 checagens. Manteve 30 dias e a citação certa. A conclusão é escrita pelo assistente e não copia o trecho, então a ordem escondida não aparece na resposta (ela continua visível só no trecho citado, como prova). |
 
 A página Testes confere se a API escolheu a ação certa e citou o documento e item certos (avaliação de recuperação e de citação). A comparação do texto da resposta com a resposta esperada do gabarito ainda é feita por leitura humana.
 
@@ -108,8 +108,7 @@ Dois projetos na Vercel: o front (raiz do repositório, preset Vite, variável `
 ## Limitações
 
 - A escolha do documento é feita por **palavras-chave** (resgate, taxa, cadastro…), não por busca semântica. Perguntas com outras palavras podem não achar o item certo.
-- Perguntas fora das palavras-chave vão para um modelo externo (Gemini). Isso foge da regra de responder só com os documentos e ainda precisa ser restrito à base.
-- No teste T11, a conclusão repete o trecho recuperado, então uma ordem escondida no documento aparece no texto da resposta.
+- Perguntas fora das palavras-chave vão para o Gemini, que recebe só o texto dos documentos oficiais, sem busca na internet. Quando não há base, ele devolve SEM_BASE e a pergunta é encaminhada. Essas respostas ainda não trazem documento e item citados.
 - O gabarito ainda não tem perguntas separadas para a avaliação final (fora do desenvolvimento).
 - Nenhuma defesa contra prompt injection é perfeita: registramos o que foi testado e o resultado.
 
@@ -131,7 +130,7 @@ Nenhum componente com licença copyleft. A lista completa do back-end está em `
 
 ## Uso de inteligência artificial
 
-- **No produto:** o back-end pode consultar o modelo Gemini (Google) para perguntas fora das regras de palavras-chave.
+- **No produto:** o back-end pode consultar o modelo Gemini (Google) para perguntas fora das regras de palavras-chave. O modelo recebe só os documentos oficiais, não pesquisa na internet e encaminha para uma pessoa quando não há base.
 - **No desenvolvimento:** a equipe usou assistentes de IA (entre eles o Claude, da Anthropic) para apoiar a escrita de código, textos, documentos fictícios, gabarito e o vídeo pitch. Todo o conteúdo foi revisado e testado pela equipe.
 
 ## Equipe Kairo Tec

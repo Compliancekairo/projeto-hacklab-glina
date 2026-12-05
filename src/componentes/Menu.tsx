@@ -18,7 +18,7 @@ export function Menu({ caminho, tema, alternarTema }: Props) {
     <header className="menu">
       <div className="wrap">
         <a className="logo" href="#/">
-          <b aria-hidden="true">§</b><span>Projeto HackLab Glina</span>
+          <b aria-hidden="true">§</b><span>Kairo Tec</span>
         </a>
         <nav aria-label="Páginas">
           {LINKS.map((l) => (

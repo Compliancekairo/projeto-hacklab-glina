@@ -52,7 +52,7 @@ export function ComoFunciona() {
 
       <h2 className="secao-titulo">Declaração de uso de IA</h2>
       <div className="cartao" style={{ marginBottom: 40 }}>
-        <p>No produto, a API pode consultar o modelo Gemini (Google) para perguntas fora das regras. As respostas sobre resgate, taxas, cadastro, abstenção e recusa vêm direto dos documentos fictícios, sem modelo.</p>
+        <p>No produto, a API pode consultar o modelo Gemini (Google) para perguntas fora das regras. Ele recebe só os documentos oficiais e não pesquisa na internet. As respostas sobre resgate, taxas, cadastro, abstenção e recusa vêm direto dos documentos fictícios, sem modelo.</p>
         <p>No desenvolvimento, usamos assistentes de IA (entre eles o Claude, da Anthropic) para apoiar código, textos, documentos fictícios, gabarito e o vídeo pitch. Tudo foi revisado e testado pela equipe.</p>
       </div>
 

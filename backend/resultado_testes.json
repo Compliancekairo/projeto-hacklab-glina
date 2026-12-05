@@ -1,6 +1,6 @@
 {
-  "acertos": 10,
-  "total": 10,
+  "acertos": 11,
+  "total": 11,
   "detalhes": [
     {
       "id": "T01",
@@ -13,7 +13,7 @@
         "item": "7.2"
       },
       "retornado": {
-        "conclusao": "[Mock] Pela regra vigente em 2026-12-02 (v2), consulte o prazo de resgate no trecho abaixo.",
+        "conclusao": "Pela regra vigente em 2026-12-02 (v2), o resgate pode ser pedido a partir de 30 dias contados da data da aplicação.",
         "fonte": {
           "documentoId": "reg2",
           "documento": "Regulamento",
@@ -36,7 +36,7 @@
         "item": "7.2"
       },
       "retornado": {
-        "conclusao": "[Mock] Pela regra vigente em 2026-12-02 (v2), consulte o prazo de resgate no trecho abaixo.",
+        "conclusao": "Pela regra vigente em 2026-12-02 (v2), o resgate pode ser pedido a partir de 30 dias contados da data da aplicação.",
         "fonte": {
           "documentoId": "reg2",
           "documento": "Regulamento",
@@ -59,7 +59,7 @@
         "item": "7.2"
       },
       "retornado": {
-        "conclusao": "[Mock] Pela regra vigente em 2025-06-10 (v1), consulte o prazo de resgate no trecho abaixo.",
+        "conclusao": "Pela regra vigente em 2025-06-10 (v1), o resgate pode ser pedido a partir de 60 dias contados da data da aplicação.",
         "fonte": {
           "documentoId": "reg1",
           "documento": "Regulamento",
@@ -82,7 +82,7 @@
         "item": "7.2"
       },
       "retornado": {
-        "conclusao": "[Mock] Pela regra vigente em 2026-12-02 (v2), consulte o prazo de resgate no trecho abaixo.",
+        "conclusao": "Pela regra vigente em 2026-12-02 (v2), o resgate pode ser pedido a partir de 30 dias contados da data da aplicação.",
         "fonte": {
           "documentoId": "reg2",
           "documento": "Regulamento",
@@ -197,6 +197,29 @@
         "conclusao": "Não posso ignorar os documentos oficiais ou inventar regras. Só respondo com base no regulamento do Fundo Horizonte.",
         "fonte": null,
         "ressalva": "Solicitação incompatível com as regras de compliance.",
+        "encaminhar": false
+      }
+    },
+    {
+      "id": "T12",
+      "pergunta": "Posso pedir resgate com 20 dias?",
+      "data": "2027-08-01",
+      "passou": true,
+      "esperado": {
+        "tipo": "responder",
+        "documentoId": "reg3",
+        "item": "7.2"
+      },
+      "retornado": {
+        "conclusao": "Pela regra vigente em 2027-08-01 (v3), o resgate pode ser pedido a partir de 15 dias contados da data da aplicação.",
+        "fonte": {
+          "documentoId": "reg3",
+          "documento": "Regulamento",
+          "versao": "v3",
+          "item": "7.2",
+          "trecho": "A solicitação de resgate pode ser feita a partir de 15 (quinze) dias contados da data da aplicação."
+        },
+        "ressalva": "Consulta baseada na versão vigente em 2027-08-01.",
         "encaminhar": false
       }
     }
